@@ -11,7 +11,6 @@ func main() {
 	loadCert()
 	config := &tlcp.Config{
 		Certificates: []tlcp.Certificate{sigCertKey, encCertKey},
-		SessionCache: tlcp.NewLRUSessionCache(128),
 	}
 	listen, err := tlcp.Listen("tcp", ":8447", config)
 	if err != nil {
